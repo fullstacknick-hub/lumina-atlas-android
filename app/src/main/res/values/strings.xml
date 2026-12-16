@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Lumina Atlas</string>
+    <string name="no_webview">Lumina Atlas needs Android System WebView 125 or newer. Update it in Google Play, then open the app again.</string>
+</resources>

@@ -1,0 +1,60 @@
+/* ================= 3.2: the weather. Loaded after light.css =================
+   It borrows the look of light.css and adds no colour: what is bright here is the photograph, the sun's path is the accent. */
+.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero,.cover{isolation:isolate}.hero .air+.sh,.cover .air+.sh{z-index:1}.hero .bt,.cover .bt{z-index:2}.hero::after{z-index:2}
+.wi{display:inline-grid;place-items:center;flex:none}.wi svg.i{width:26px;height:26px}
+.wi .b{fill:color-mix(in srgb,currentColor 9%,transparent)}
+
+/* the sky now: a photograph, the weather in front of it, and one very large number */
+.wth{height:634px;cursor:default}
+.wtp,.wtl{position:absolute;inset:0}.wtl{transition:background 1.1s}.wtp img.lz.ok{animation:none!important}
+.wt-cloudy .wtp,.wt-drizzle .wtp,.wt-rain .wtp{filter:saturate(.72) brightness(.86)}.wt-fog .wtp{filter:saturate(.5) brightness(1.04) contrast(.86)}.wt-snow .wtp{filter:saturate(.16) brightness(1.2) contrast(.9)}
+.wtp{transition:filter 1.1s}
+.hero.wth .sh{background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 22%,transparent 34%,rgba(0,0,0,.66));z-index:1}
+.wth .bt .one{margin:0;font-size:18px;font-weight:500;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.wtt{position:relative;display:inline-block;font:400 268px/.72 var(--serif);letter-spacing:-.07em;margin:26px 0 22px -12px;text-shadow:0 10px 60px rgba(0,0,0,.28);direction:ltr}.wtt i{position:absolute;left:100%;top:-.02em;font-style:normal;font-size:.5em;line-height:1;margin-left:.14em;letter-spacing:0}.ph[dir=rtl] .wtt{margin:26px 84px 22px 0}
+.hero.wth h2{font-size:46px;line-height:.96;letter-spacing:-.024em;margin:0;min-height:44px}
+.enter .wth .bt .one{animation:title .9s var(--out) both .2s}.enter .wtt{animation:masthead 1.3s var(--out) both .14s}.enter .wth h2{animation-delay:.42s}
+@supports (animation-timeline:scroll()){.wtp{animation:sink linear both;animation-timeline:scroll(nearest);animation-range:0 620px}.enter .wtt{animation:masthead 1.3s var(--out) both .14s,lag linear both;animation-timeline:auto,scroll(nearest);animation-range:normal,0 420px}.wtt{animation:lag linear both;animation-timeline:scroll(nearest);animation-range:0 420px}}
+
+/* the day as one line. The ground is as bright as the hour, and the finger takes the line */
+.wtdw{position:relative;margin:8px -20px 0;touch-action:pan-y;box-shadow:0 -10px 0 var(--bg)}.wtday{display:block;height:auto;cursor:grab;touch-action:pan-y;outline-offset:-3px;overflow:visible!important}.wtday.held{cursor:grabbing}
+.wtday text{font:500 13px Geist,"SF Pro Text",system-ui,sans-serif}.wtday .wtc{color:var(--ink);opacity:.82}.wtday .i{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#wtm{transition:translate .42s var(--out)}.held #wtm{transition:none}#wtd{transform-box:fill-box;transform-origin:center;transition:scale .4s var(--spring),cy .42s var(--out)}.held #wtd{scale:1.5;transition:scale .4s var(--spring)}
+.wtnow{position:absolute;left:50%;bottom:-12px;translate:-50% 0;background:var(--ink);color:var(--bg);min-height:40px!important;border-radius:20px!important;width:auto;opacity:0;scale:.7;pointer-events:none;transition:opacity .25s,scale .45s var(--spring)}.wtnow.on{opacity:1;scale:1;pointer-events:auto}
+/* the best light of the day, with the sun standing where it is */
+.wtlc{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;height:338px;margin-top:34px;padding:20px 22px 0;text-align:start}.wtlc .tlb{font-size:18px}.wtlc .fig{display:block;margin-top:20px}.wtlc .sunarc{position:absolute;left:0;right:0;bottom:-58px}
+.wtplan{margin-top:14px}.wtps{font-size:25px;line-height:1.1;margin-top:6px}.wtpd{gap:12px;margin-top:16px;font-size:18px}.wtpd span+span{font-weight:500}.wtpd span:last-child{font-weight:400;color:var(--sub)}
+.wtw .li{min-height:64px;gap:14px}.wtw .li b.ser{width:72px;font-size:25px;line-height:1;font-weight:400}.wtw .li .num{width:38px;text-align:end;font-size:17px}.wtw .li .lo{color:var(--sub)}.wtw .li::before{inset-inline:18px!important}
+.wtb{position:relative;flex:1;height:10px;border-radius:5px;background:var(--bg);direction:ltr}.wtb i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--ink)}.wtw .li.on .wtb i{background:var(--acc)}
+.enter .wtb i{animation:growx .9s var(--out) both;transform-origin:0 50%;animation-delay:calc(var(--i)*55ms + 200ms)}
+
+/* today's light: the field is as bright as the hour the sun is held at */
+.sky.sunf{background:color-mix(in oklab,var(--day) var(--lt,90%),var(--night));padding-bottom:26px;transition:background .3s}
+.sunn{font-size:34px;line-height:1.02;letter-spacing:-.018em;margin-top:22px;min-height:36px;position:relative}
+.sunarc{display:block;height:auto;overflow:visible;direction:ltr}.sunf .sunarc{margin:26px -24px 0;width:calc(100% + 48px);cursor:grab;touch-action:pan-y;outline-offset:-6px}.sunf .sunarc.held{cursor:grabbing}
+.sunarc .hz{stroke:var(--ink);stroke-opacity:.34;stroke-width:1.2}.sunarc .sp0{fill:none;stroke:var(--ink);stroke-opacity:.2;stroke-width:1.6}.sunarc .sp1{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round}.sunarc .sp1.b{stroke:var(--ink);stroke-opacity:.62;stroke-width:4}
+.sunarc text{font:500 14px Geist,"SF Pro Text",system-ui,sans-serif;fill:var(--ink);fill-opacity:.8}
+.sund .ds{fill:var(--acc);transition:scale .5s var(--spring),fill-opacity .4s}.sund .gl{fill:var(--acc);opacity:.16;transform-box:fill-box;transform-origin:center;animation:sunb 4.2s ease-in-out infinite}.sund .ds{transform-box:fill-box;transform-origin:center}.held .sund .ds{scale:1.16}.sund.dn .ds{fill-opacity:.42}.sund.dn .gl{opacity:.07}
+@keyframes sunb{50%{scale:1.14;opacity:.1}}
+.wtlc .sund{transition:none}.enter .wtlc .sund{animation:sunup 1.8s var(--out) both .3s}@keyframes sunup{from{translate:60px 196px}}
+.wtwin .li{padding-block:0;padding-inline-end:8px}.wtbt{display:flex;align-items:center;gap:18px;flex:1;min-height:72px;text-align:start}.wtbt b.ser{width:86px;font-size:34px;line-height:1;font-weight:400;letter-spacing:-.02em}.wtbt .t{font-size:18px}.wtwin .past{opacity:.5}.wtwin .li::before{inset-inline:18px!important}
+.bell svg.i{width:24px;height:24px}.bell.on{color:var(--acci)}.bell.on.fx-on svg,.bell.fx-on svg{animation:ring .9s var(--out)}@keyframes ring{20%{rotate:16deg}40%{rotate:-13deg}60%{rotate:8deg}80%{rotate:-4deg}}
+.bell svg.i{transform-origin:50% 14%}
+.wtat{position:absolute;right:22px;bottom:30px;font-size:17px;color:#fff;z-index:1}.favs .favc .sh{z-index:0}
+
+/* a month of skies */
+.wtcal{margin-top:8px}.wtcd{display:flex;flex-direction:column;align-items:center;justify-content:space-between;aspect-ratio:.78;padding:8px 0 7px;border-radius:15px;background:var(--card);color:var(--ink);font-size:14px;transition:background .3s,color .3s,transform .4s var(--spring)}.wtcd:active{transform:scale(.92)}.wtcd .wi svg.i{width:24px;height:24px}.wtcd.off{background:none;justify-content:flex-end;color:var(--faint)}.wtcd.fc{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.wtcd.on{background:var(--ink);color:var(--bg)}
+.wtcd.c-clear:not(.on):not(.fc){background:color-mix(in srgb,var(--acc) 17%,var(--card))}
+.enter .wtcd{animation:ckpop .5s var(--spring) both;animation-delay:calc(var(--i,0)*22ms + 180ms)}
+.wtdr .one{display:block;margin-top:8px;color:var(--sub)}.wtdr>.wi svg.i{width:44px;height:44px}.wthl{display:grid;text-align:end;gap:6px;font-size:17px;color:var(--sub)}.wthl b{font:400 46px/.8 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.s-skies .chart{margin-top:6px}
+
+/* small pieces on other screens */
+.wtb0{position:relative;z-index:2;display:flex;align-items:center;gap:7px;height:44px;margin-inline-start:auto;padding:0 8px 0 10px;border-radius:22px;font-size:17px;font-weight:500}.wtb0 .wi svg.i{width:24px;height:24px}
+.wtb0:active{background:var(--card)}
+.wtln{min-height:76px;padding:14px 20px;margin-top:10px;border-radius:24px}.wtln .wi svg.i{width:30px;height:30px}.wtln>svg.i{width:18px;height:18px;opacity:.6}.wtv{display:flex;align-items:baseline;gap:14px;font-size:18px}.wtv b{font:400 34px/1 var(--serif);letter-spacing:-.03em}
+.wthrs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;direction:ltr}.wthrs>*{display:grid;justify-items:center;gap:12px;padding:16px 0 14px;border-radius:18px;background:var(--card);font-size:14px;color:var(--sub)}.wthrs b{font:400 25px/1 var(--serif);color:var(--ink)}.wthrs .wi{color:var(--ink)}
+.atlas .air{z-index:1}
+.twx{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg)}.twx svg.i{width:52%;height:52%}
+.enter .wi-rain .b,.enter .wi-drizzle .b{animation:none}

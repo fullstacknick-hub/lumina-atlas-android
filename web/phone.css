@@ -1,0 +1,36 @@
+/* ================= a real phone: what changes when the frame around the screens is gone ================= */
+.device.bare{position:fixed;inset:0;width:402px;height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden;transform:none}
+.device.bare .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden}
+/* words on buttons and cards are not for selecting; your own text and answers are */
+.ph,.islw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ph :is(input,textarea,.read,.caption,.bub),.islw :is(input,textarea,.vcap){-webkit-user-select:text;user-select:text}
+.ph:has(.mx-hold,.pk) .read{-webkit-user-select:none;user-select:none}
+.ph img,.islw img{-webkit-user-drag:none}
+/* Android draws the clock. The strip stays, as the ground it stands on */
+.sb{padding:0}
+/* the gesture handle lies over the page */
+.nav{bottom:max(14px,calc(var(--phone-bottom) - 3px))}
+.fab{bottom:calc(max(14px,var(--phone-bottom) - 3px) + 86px)}
+/* while you type, the field and its button are all that is needed */
+.kb :is(.nav,.fab,.nav.mx-in,.fab.mx-in){display:none}
+.kb .scr{scroll-padding-bottom:90px}
+/* the island is only there while it has something to say */
+.isl{opacity:0}.isl.open{opacity:1}.isl:not(.open){transition:width .6s var(--soft),height .6s var(--soft),border-radius .6s var(--soft),opacity .22s .3s}
+/* P120 */
+.crd{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:20px}.crd button{display:block}.crd button{text-align:start}.crd .pf{width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden}.crd .pf img{width:100%;height:100%;object-fit:cover}.crd b{display:block;margin-top:6px;font-size:14px;line-height:1.25;font-weight:500;overflow-wrap:anywhere}
+/* the phone's camera, in the frame of the sample scene */
+.vf .bgv .lensv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vf .bgv .lensv.me{transform:scaleX(-1)}
+.vf.live .bgv{left:0;top:0;width:100%;height:100%;transform-origin:50% 48%}.vf.live .bgv>img,.vf.live .dof img{display:none}.vf.live .dof{-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b))}
+.hero .filmv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadeIn .3s ease both}
+.twx{border-radius:inherit;color:var(--ink)}
+.wcd:empty{display:none}
+/* where drawing is slow (lumen.js, gfx), endless ornaments stand still and leave the time to what you do */
+.calm :is(.lorb,.env.due .seal,.histo i,.vf .bgv img.ok,.sund .gl,.emb svg,.embspin svg,.qbg img,.dotlive),.calm :is(.lens,.mdot,.pin.on,.wgd,.procard)::after,.calm .wgd::before{animation-play-state:paused}
+.calm .enter .aghero{animation-play-state:running,paused}
+/* the share card with one picture, or two */
+.collage>.pf:only-child{grid-column:1/-1}.collage>.pf:nth-child(2):last-child{grid-row:span 2}
+
+/* nothing is drawn behind the closed shutter, so the photo is saved sooner */
+.vfoff .vf :is(.bgv,.grain,.vig){visibility:hidden}
+.calm .vf.live .dof{-webkit-backdrop-filter:none;backdrop-filter:none}
+.ph[dir=rtl] .icb[data-a=back]>svg.i{transform:scaleX(-1)}

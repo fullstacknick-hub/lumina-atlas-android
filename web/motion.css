@@ -1,0 +1,125 @@
+/* ---------- motion, part two: continuity, gestures, feedback ----------
+   Pairs with motion.js. Classes starting with mx- are ignored by fxDiff. */
+/* a photo opens into its journal and returns to its card */
+.mxfly{position:absolute;z-index:39;overflow:hidden;pointer-events:none;background:var(--card2);will-change:left,top,width,height}
+.mxfly img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover}
+.mx-hide{visibility:hidden}
+.scr.in-zoom{animation:fadeIn .34s ease both}
+.scr.out-zoom{animation:recede .56s var(--out) both}
+.scr.out-unzoom{animation:fadeOut .3s ease both;z-index:3}
+@keyframes recede{to{transform:scale(.955)}}
+.enter.in-zoom .hero img.lz.ok{animation:none}
+.scr.in-zoom .hero .sh{animation:fadeIn .5s ease both .4s}
+.scr.in-zoom>.hbar,.scr.in-zoom .hero .bt>*{animation:rise .6s var(--out) both .42s}
+.scr.in-zoom .hero .bt>*:nth-child(2){animation-delay:.48s}.scr.in-zoom .hero .bt>*:nth-child(3){animation-delay:.54s}
+.scr.in-zoom>*:not(.hero,.hbar){animation:rise .65s var(--out) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
+.mx-grab,.mx-grab *{cursor:grabbing!important}
+/* bar and quick-menu button join and leave with the screen */
+.nav.mx-in{animation:navin .62s var(--out) both .06s}
+.nav.fx-ghost{animation:navout .3s ease-in both}
+@keyframes navin{from{translate:0 120px}}
+@keyframes navout{to{translate:0 120px}}
+.fab.mx-in{animation:fabin .6s var(--spring) both .3s}
+.fab.fx-ghost{animation:fabout .2s ease-in both}
+.fab:active{scale:.9}
+@keyframes fabin{from{scale:0;rotate:-90deg}}
+@keyframes fabout{to{scale:0;opacity:0}}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);opacity:0;transition:transform .5s var(--out),opacity .3s}
+.bar.mx-stuck::after{transform:none;opacity:1}
+/* gestures */
+.mx-edge{display:none;position:absolute;left:0;top:110px;bottom:110px;width:14px;pointer-events:auto;touch-action:none}
+@media (pointer:coarse){.mx-edge.on{display:block}}
+.ph.mx-drag{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.mx-top{box-shadow:-24px 0 48px -12px rgba(0,0,0,.25);z-index:2}
+.sheet{touch-action:none}
+.grab{transition:width .3s var(--spring),background .2s}
+.sheet:hover .grab{width:46px}.mx-drag .grab{width:56px;background:var(--faint)}
+/* words arrive one after another when the assistant writes */
+.mxw{display:inline-block;animation:mxw .5s var(--out) both;animation-delay:calc(var(--w)*1ms)}
+@keyframes mxw{from{opacity:0;translate:0 6px;filter:blur(4px)}}
+/* a form that can't be sent shakes its head */
+.fx-nope{animation:nope .42s ease}
+@keyframes nope{20%{translate:-7px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:2px 0}}
+/* fields wake up on focus */
+.search,.sbox,.addbar,.whin{transition:box-shadow .3s,background .3s}
+.search:focus-within,.sbox:focus-within,.addbar:focus-within,.whin:focus-within{box-shadow:0 0 0 1.5px var(--acc)}
+.search>svg,.sbox>svg{transition:transform .5s var(--spring),color .3s}
+.search:focus-within>svg,.sbox:focus-within>svg{transform:scale(1.12) rotate(-8deg);color:var(--acci)}
+.field input,.field textarea,.field select,.ink{transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field textarea:focus,.ink:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
+/* small icons answer the press in the direction they point */
+.back svg.i,.chev svg.i,.lnk svg.i,.tools svg.i,.step svg{transition:transform .45s var(--spring)}
+.back:active svg.i{transform:translateX(-5px)}
+.icb{transition:transform .45s var(--spring),background .25s,color .25s}
+.icb:active{transform:scale(.88)}
+.tools button:active svg.i{transform:translateY(-3px)}
+.li:active .chev svg.i,.card:active .chev svg.i,.lnk:active svg.i{transform:translateX(4px)}
+.step[data-step="-1"]:active svg{transform:translateX(-4px)}.step[data-step="1"]:active svg{transform:translateX(4px)}
+.btn{transition:transform .45s var(--spring),opacity .2s,background .3s,color .3s}
+.btn:active,.signout:active{transform:scale(.97);transition-duration:.1s}
+.signout,.selc,.hc,.askbar,.tease{transition:transform .5s var(--spring)}
+.selc:active,.hc:active,.askbar:active,.tease:active{transform:scale(.975);transition-duration:.12s}
+@media (hover:hover){
+ .back:hover svg.i{transform:translateX(-3px)}
+ .li:hover .chev svg.i,.card:hover .chev svg.i,.lnk:hover svg.i{transform:translateX(3px)}
+ .tools button:hover svg.i{transform:translateY(-2px)}
+ .memory:hover .pf img.ok,.cover:hover img.ok,.day:hover .pf img.ok,.lookb button:hover .lbi>img.ok{transform:scale(1.04);transition:transform 1.2s var(--out)}
+ .pcmini>span{transition:rotate .6s var(--spring),translate .6s var(--spring)}
+ .lookb button:hover .pcmini>span{rotate:-2deg;translate:0 -4px}
+ .sealmini i{transition:rotate .6s var(--spring)}.lookb button:hover .sealmini i{rotate:-14deg}
+}
+/* camera: focus hunts and locks, the frame breathes like a hand-held phone */
+.vf{cursor:crosshair}
+.focus{transition:left .38s var(--out),top .38s var(--out)}
+.enter .focus{animation:lock .75s var(--out) both .25s}
+.focus.fx-lock{animation:lock .6s var(--out)}
+@keyframes lock{0%{scale:1.45;opacity:0}45%{scale:.94;opacity:1}60%{opacity:.45}75%{opacity:1}100%{scale:1}}
+.vf .bgv img.ok{animation:handheld 11s ease-in-out infinite}
+@keyframes handheld{0%,100%{translate:0 0}22%{translate:3px -4px}47%{translate:-3px -2px}71%{translate:2px 4px}}
+.histo i{transform-origin:50% 100%;animation:histo 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-370ms)}
+@keyframes histo{from{transform:scaleY(.82)}to{transform:scaleY(1.08)}}
+.enter .camtop{animation:camtop .6s var(--out) both .1s}
+.enter .camb>*{animation:rise .6s var(--out) both;animation-delay:calc(var(--i,0)*60ms + 120ms)}
+@keyframes camtop{from{opacity:0;translate:0 -18px}}
+.zooms button,.raw{transition:background .3s,color .3s,box-shadow .3s,transform .45s var(--spring)}
+.thumb{transition:transform .45s var(--spring)}
+.zooms button:active,.raw:active,.thumb:active{transform:scale(.88)}
+/* data fills in */
+.enter .meter i,.enter .prog i{transform-origin:0 50%;animation:growx 1s var(--out) both .3s}
+.enter .steps i.on{transform-origin:0 50%;animation:growx .6s var(--out) both;animation-delay:calc(var(--i,0)*140ms + 200ms)}
+.enter .week i{transform-origin:50% 100%;animation:grow .8s var(--out) both;animation-delay:calc(var(--i,0)*50ms + 180ms)}
+.enter .lxt i{transform-origin:0 50%;animation:growx .5s var(--out) both;animation-delay:calc(var(--i,0)*35ms + 200ms)}
+.enter .ledger .lg,.enter .kv>div,.enter .log,.enter .cmp>div{animation:fxnew .55s var(--out) both;animation-delay:calc(var(--i,0)*45ms + 160ms)}
+.st.busy{animation:live 1.6s ease-in-out infinite}
+/* a postmark lands after the card turns over */
+.pcard.flip .pmk{animation:stampin .5s cubic-bezier(.3,1.3,.5,1) both .5s}
+@keyframes stampin{from{opacity:0;scale:1.7}}
+.env.due .seal{animation:sealdue 2.8s ease-in-out infinite}
+@keyframes sealdue{0%,70%,100%{rotate:0deg}78%{rotate:-9deg}86%{rotate:8deg}93%{rotate:-4deg}}
+/* page beside the phone */
+.pseg button{transition:color .25s,transform .4s var(--spring)}.pseg button:active{transform:scale(.95)}
+.cr figure{overflow:hidden}.cr img{transition:scale .9s var(--out)}
+@media (hover:hover){.cr figure:hover img{scale:1.025}}
+/* appearance changes open from where you tapped (see themeSwap) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- 2.8: springs solved in motion.js (--spring, --soft, --pop, --out) ---------- */
+.scr.in-push{animation:pushIn .56s var(--out) both}.scr.out-push{animation:pushOut .56s var(--out) both}
+.scr.out-pop{animation:popOut .52s var(--out) both}
+/* a room opens out of the thing you touched, and closes back into it */
+.scr.in-bloom{animation:bloom .66s var(--out) backwards;z-index:3}.scr.out-bloom{animation:recede .66s var(--out) both}
+.scr.out-unbloom{animation:unbloom .5s var(--out) both;z-index:3}.scr.in-unbloom{animation:approach .5s var(--out) both}
+@keyframes bloom{from{clip-path:inset(var(--bt) var(--brt) var(--bb) var(--bl) round var(--brd))}to{clip-path:inset(0 0 0 0 round 0px)}}
+@keyframes unbloom{from{clip-path:inset(0 0 0 0 round 0px)}60%{opacity:1}to{clip-path:inset(var(--bt) var(--brt) var(--bb) var(--bl) round var(--brd));opacity:0}}
+@keyframes approach{from{transform:scale(.955)}}
+/* between tabs the page comes from the side you moved towards */
+.scr.mx-dirx.in-fade>*{animation-name:tabin}
+@keyframes tabin{from{opacity:0;transform:translateX(calc(var(--dx)*34px))}}
+/* the title moves into the bar */
+.bar>.sp,.hbar>.sp{position:relative;align-self:stretch}
+.mx-ttl{position:absolute;left:0;right:0;top:0;padding:0 8px;font:600 15.5px/52px Geist,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;translate:0 9px;transition:opacity .25s,translate .5s var(--spring);pointer-events:none}
+.mx-ttl.mx-on,.hbar.mx-stuck .mx-ttl{opacity:1;translate:0 0}
+/* surfaces lean towards the finger */
+.mx-tilt{transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.975)!important;transition:transform .16s ease-out!important}
+.sanc,.qroom,.agmc,.stgrid>button,.insp>button,.qwarm button{transition:transform .6s var(--spring)}
+.mx-fleck,.mx-ring{position:absolute;border-radius:50%;pointer-events:none}.mx-ring{width:44px;height:44px;margin:-22px;box-shadow:inset 0 0 0 2px var(--acc)}
